@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b7a52"><title>Toko</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">🛒</div><div><h1>Toko</h1><small>Belanja hemat, lengkap & mudah</small></div></div>
+  <button id="roleBtn" class="outline">Admin Toko</button>
+</header>
+<main>
+  <section class="welcome"><h2 id="welcomeTitle">Selamat datang di Toko!</h2><p id="welcomeText">Temukan kebutuhan harian, pilih barang, lalu masukkan ke keranjang.</p></section>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="customer">🛍️ Belanja</button>
+    <button class="tab" data-tab="owner">🏪 Admin Toko</button>
+  </nav>
+  <section id="customer" class="panel active">
+    <h2>Produk Toko</h2><p class="hint">Pilih produk yang ingin dibeli.</p><div id="publicMenu" class="menu-grid"></div>
+    <div class="card"><h3>🧺 Keranjang Belanja</h3><div id="cartItems"></div><div class="total-line"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
+      <div class="form-grid"><label>Nama pembeli<input id="customerName" placeholder="Nama pembeli"></label><label>Nomor WhatsApp<input id="customerPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></label><label class="wide">Catatan pesanan<input id="customerNote" placeholder="Contoh: catatan barang atau alamat pengantaran"></label></div>
+      <button id="submitOrder" class="primary full">Buat Pesanan</button><p class="hint">Pesanan tersimpan pada browser/perangkat ini.</p>
+    </div>
+  </section>
+  <section id="owner" class="panel">
+    <div id="ownerLock" class="card"><h2>🔐 Admin Toko</h2><p>Masukkan PIN untuk mengelola produk, stok, dan pesanan toko.</p><label>PIN<input id="ownerPin" type="password" inputmode="numeric" placeholder="PIN"></label><button id="unlockOwner" class="primary">Masuk</button><p class="hint">PIN awal: 1234 (silakan ubah setelah masuk)</p></div>
+    <div id="ownerContent" class="hidden">
+      <div class="stat-grid"><div class="stat card"><small>Pesanan hari ini</small><strong id="statOrders">0</strong></div><div class="stat card"><small>Penjualan hari ini</small><strong id="statSales">Rp 0</strong></div></div>
+      <div class="card"><h2>Tambah / Edit Produk</h2><input type="hidden" id="editMenuId"><div class="form-grid"><label>Nama produk<input id="menuName" placeholder="Contoh: Beras 5 kg, Mi instan"></label><label>Harga jual (Rp)<input id="menuPrice" type="number" min="0" placeholder="15000"></label><label class="wide">Detail produk<input id="menuDesc" placeholder="Merek, ukuran, varian (opsional)"></label><label>Stok (kosong = tidak dibatasi)<input id="menuStock" type="number" min="0" placeholder="Tidak dibatasi"></label></div><button id="saveMenu" class="primary">Simpan Menu</button><button id="cancelEdit" class="outline hidden">Batal Edit</button></div>
+      <div class="card"><h2>Daftar Produk & Stok</h2><div id="ownerMenuList"></div></div>
+      <div class="card"><h2>Pesanan / Transaksi</h2><div id="ordersList"></div></div>
+      <div class="card"><h2>Pengaturan Toko</h2><label>Ganti PIN pemilik<input id="newPin" inputmode="numeric" type="password" placeholder="PIN baru"></label><button id="changePin" class="outline">Ganti PIN</button><button id="exportData" class="outline">Unduh Data JSON</button><button id="clearData" class="danger">Hapus semua data aplikasi</button></div>
+    </div>
+  </section>
+  <section id="hpp" class="panel">
+    <div class="card"><h2>Kalkulator HPP</h2><p class="hint">Masukkan harga bahan dan jumlah yang digunakan untuk resep.</p><div id="ingredients"></div><button id="addIngredient" class="outline">+ Tambah bahan</button>
+    <div class="form-grid"><label>Jumlah porsi<input id="portion" type="number" min="1" value="10"></label><label>Biaya tambahan (Rp)<input id="extraCost" type="number" min="0" value="0"></label><label>Margin (%)<input id="margin" type="number" min="0" value="40"></label></div><button id="calculateHpp" class="primary">Hitung HPP</button><div id="hppResult" class="result hidden"></div></div>
+  </section>
+  <section id="card" class="panel">
+    <div class="card"><h2>Generator Kartu Menu</h2><div class="form-grid"><label>Nama menu<input id="cardName" placeholder="Contoh: Nasi Goreng Spesial"></label><label>Harga jual<input id="cardPrice" type="number" placeholder="18000"></label><label class="wide">Deskripsi<input id="cardDesc" placeholder="Menu lezat pilihan"></label></div><div class="theme-row"><button class="outline theme active" data-theme="plain">Netral</button><button class="outline theme" data-theme="warm">Hangat</button><button class="outline theme" data-theme="green">Hijau</button></div><div id="menuCard" class="menu-card plain"><h3 id="cardPreviewName">Nama Menu</h3><p id="cardPreviewDesc">Deskripsi menu</p><strong id="cardPreviewPrice">Rp 0</strong><small>HITUNG DAPUR</small></div><button id="downloadCard" class="primary">Unduh Kartu PNG</button></div>
+  </section>
+</main>
+<footer>Toko • Belanja kebutuhan sehari-hari • <a href="https://github.com/donyfar90-cmd/hitung-dapur/releases/download/apk-latest/toko.apk" download>Unduh APK Android</a></footer>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script><script src="app.js"></script>
+</body></html>

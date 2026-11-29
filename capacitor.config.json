@@ -1,0 +1,6 @@
+{
+  "appId": "com.donyfar90.toko",
+  "appName": "Toko",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
