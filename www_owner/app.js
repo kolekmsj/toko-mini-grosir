@@ -564,3 +564,51 @@ fillProfileInputs();
 renderOwnerHeader();
 renderOwnerMenus();
 renderOrders();
+function compressImageFile(file, maxSide = 480, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round((img.width || 240) * scale));
+        canvas.height = Math.max(1, Math.round((img.height || 240) * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => reject(new Error('Gagal memproses gambar menu'));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePrintOrder(orderId) {
+  const o = orders.find(x => x.id === orderId);
+  if (!o) return notify('Pesanan tidak ditemukan');
+  const receipt = {
+    shopName: ownerProfile.shopName || 'Toko Mini Grosir',
+    shopAddress: ownerProfile.shopAddress || '',
+    code: o.code || o.id,
+    dateText: new Date(o.createdAt || Date.now()).toLocaleString('id-ID'),
+    customerName: o.customerName,
+    customerPhone: o.customerPhone,
+    deliveryMode: o.deliveryMode,
+    address: o.address,
+    note: o.note,
+    items: o.items || [],
+    total: o.total || 0
+  };
+  if (window.BTPrinter) {
+    try {
+      await BTPrinter.printReceipt(receipt, msg => notify(msg));
+      return;
+    } catch (err) {
+      notify((err && err.message) || 'Gagal mencetak via Bluetooth');
+    }
+  }
+  prompt('Salin teks struk:', window.BTPrinter ? BTPrinter.formatPlainReceipt(receipt) : JSON.stringify(receipt, null, 2));
+}
+
